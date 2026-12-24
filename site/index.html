@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folhinha da rotina</title>
+<meta name="description" content="Rotina diária, hábitos, sequência e calendário.">
+<meta name="theme-color" content="#07090c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307131f'/%3E%3Cpath d='M8 17l6 6L25 9' fill='none' stroke='%2335e09a' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<section id="login" aria-labelledby="lT">
+ <form id="lF" novalidate>
+  <h1 id="lT">Entrar</h1>
+  <label id="lEmailL">E-mail<input id="lEmail" type="email" autocomplete="email" inputmode="email"></label>
+  <label id="lSenhaL">Senha<input id="lSenha" type="password" autocomplete="current-password"></label>
+  <p id="lMsg" role="status"></p>
+  <button class="pri" id="lOk" type="submit">Entrar</button>
+  <div class="row"><button type="button" id="lTroca">Criar conta</button><button type="button" id="lEsq">Esqueci a senha</button></div>
+ </form>
+ <div id="lCfg" hidden><h1>Falta ligar o banco</h1><p>Preencha o arquivo <code>.env</code> com a URL e a chave publishable do seu projeto no Supabase e rode <code>npm run build</code>. Abra a pasta <code>dist</code>. O passo a passo está no <code>LEIA-ME.md</code>.</p></div>
+</section>
+<div id="site" hidden>
+<header><div class="wrap"><nav aria-label="Seções"><a href="#hoje">Hoje</a><a href="#calendario">Calendário</a><a href="#progresso">Progresso</a><a href="#rotina">Rotina</a></nav></div></header>
+<div id="ban" hidden><div class="wrap"></div></div>
+
+<main>
+<section id="hoje">
+ <div class="leaf">
+  <div class="top"><button id="prev" aria-label="Dia anterior">‹</button><h1 id="wd"></h1><button id="next" aria-label="Próximo dia">›</button></div>
+  <div><div id="num"></div><div id="mon"></div></div>
+  <div id="week"></div><button id="goto" hidden>Voltar para hoje</button>
+  <div id="sum"></div>
+ </div>
+ <div class="day">
+  <div class="hd"><h2 id="dt">Sua rotina</h2><button class="pri" data-new>Adicionar item</button></div>
+  <div class="chips" id="flt"></div>
+  <div class="gap" id="list"></div>
+  <div class="gap" id="reg">
+   <h2>Registro do dia</h2>
+   <div class="chips" id="mood" role="group" aria-label="Como foi o dia"></div>
+   <label class="gap" style="gap:6px">Anotações<textarea id="note" rows="4" maxlength="2000" placeholder="O que funcionou, o que atrapalhou, o que agradecer…"></textarea></label>
+   <div class="row"><button id="off" aria-pressed="false"></button><span class="sm mut">Um dia de folga não conta nos gráficos nem quebra a sequência.</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="calendario" class="wrap pg" hidden>
+ <div class="hd"><h1 id="cm" style="font-size:clamp(26px,3.4vw,34px);line-height:1.15;font-weight:700"></h1><div class="row"><button id="cp" aria-label="Mês anterior">‹</button><button id="ct">Este mês</button><button id="cn" aria-label="Próximo mês">›</button><select id="cf" aria-label="Mostrar" style="width:auto;max-width:220px"></select></div></div>
+ <div class="cal"><div class="gap"><div id="grid"></div><div class="key" id="ck"></div><p id="cs"></p></div><div class="rec" id="rec"></div></div>
+</section>
+
+<section id="progresso" class="wrap pg" hidden>
+ <div class="hd"><h1 id="ph" style="font-size:clamp(26px,3.4vw,34px);line-height:1.15;font-weight:700;max-width:22ch">Seu progresso</h1><div class="chips" id="rg" role="group" aria-label="Período"></div></div>
+ <div class="kp" id="kp"></div>
+ <div class="gap"><h2>Para melhorar</h2><div id="tips"></div></div>
+ <div class="gap"><h2 id="bt"></h2><div><div class="bars" id="bars"></div><div class="ax" id="bx"></div></div></div>
+ <div class="two"><div class="gap"><h2>Por área</h2><div id="bc"></div></div><div class="gap"><h2>Por dia da semana</h2><div id="bw"></div></div></div>
+ <div class="gap"><h2>Cada hábito</h2><div id="ht"></div></div>
+ <div class="gap"><h2>Últimos 12 meses</h2><div class="scroll" id="ys" tabindex="0" aria-label="Mapa dos últimos 12 meses"><div id="yr"></div></div><div class="key" id="yk"></div></div>
+</section>
+
+<section id="rotina" class="wrap pg" hidden>
+ <div class="hd"><h1 style="font-size:clamp(26px,3.4vw,34px);line-height:1.15;font-weight:700">Sua rotina</h1><div class="row"><input id="q" type="search" placeholder="Buscar item" aria-label="Buscar item" style="width:180px"><button class="pri" data-new>Adicionar item</button></div></div>
+ <div class="two" id="rl"></div>
+ <div class="tools">
+  <div><h2>Áreas</h2><p class="mut">Crie quantas quiser: trabalho, fé, saúde, estudos, finanças…</p><div class="chips" id="cl"></div><button id="nc">Nova área</button></div>
+  <div><h2>Meta do dia</h2><p class="mut">O dia entra na sequência geral quando você cumpre pelo menos <b id="gv"></b> do que estava previsto.</p><input type="range" id="goal" min="10" max="100" step="5" aria-label="Meta do dia em porcentagem"></div>
+  <div><h2>Lembretes no celular</h2><p class="mut">Baixe os itens com horário e abra o arquivo no Google Agenda, Apple Calendário ou Outlook. O alarme toca por lá.</p><button id="ics">Baixar para a agenda</button></div>
+  <div><h2>Cópia dos dados</h2><p class="mut">Tudo já fica no banco de dados. A cópia serve para guardar ou levar para outro lugar.</p><div class="row"><button id="xj">Backup</button><button id="xc">Planilha CSV</button><button id="ij">Restaurar</button></div><input type="file" id="fj" accept=".json,application/json" hidden></div>
+  <div><h2>Conta</h2><p class="mut" id="conta" style="overflow-wrap:anywhere"></p><button id="sair">Sair</button></div>
+ </div>
+</section>
+</main>
+
+<dialog id="dh" aria-labelledby="dhT"><form id="fh" novalidate>
+ <h2 id="dhT">Novo item</h2>
+ <label>O que você quer fazer<input id="hName" maxlength="80" autocomplete="off" placeholder="Ex.: Ler 10 páginas"></label>
+ <div class="g2"><label>Área<select id="hCat"></select></label><label>Repetir<select id="hRep"><option value="w">Toda semana</option><option value="o">Só uma vez</option></select></label></div>
+ <label id="hNC" hidden>Nome da nova área<input id="hNewCat" maxlength="30" autocomplete="off"></label>
+ <fieldset id="hDays"><legend>Em quais dias</legend><div class="wk" id="hW"></div><div class="chips" style="margin-top:8px"><button type="button" data-pre="0123456">Todos</button><button type="button" data-pre="12345">Dias úteis</button><button type="button" data-pre="06">Fim de semana</button></div></fieldset>
+ <div class="g2"><label>Horário<input id="hTime" type="time"></label><label>Até (opcional)<input id="hEnd" type="time"></label></div>
+ <div class="g2"><label>Quantidade por dia<input id="hTgt" type="number" min="1" max="999" inputmode="numeric"></label><label>Unidade (opcional)<input id="hUnit" maxlength="16" placeholder="copos, páginas, min"></label></div>
+ <label><span id="hSL">Começa em</span><input id="hStart" type="date"></label>
+ <label>Detalhes (opcional)<textarea id="hNote" rows="2" maxlength="300"></textarea></label>
+ <p class="err" id="hErr" role="alert" hidden></p>
+ <div class="row"><button class="pri" type="submit">Salvar</button><button type="button" data-close>Cancelar</button><span style="flex:1"></span><button type="button" id="hStop">Encerrar</button><button type="button" id="hDel" class="dng">Excluir</button></div>
+ <p class="sm mut" id="hHelp">Encerrar tira o item da rotina e mantém o histórico. Excluir apaga também dos gráficos.</p>
+</form></dialog>
+<dialog id="dc" aria-labelledby="dcT"><form id="fc" novalidate>
+ <h2 id="dcT">Nova área</h2><label>Nome<input id="cName" maxlength="30" autocomplete="off"></label>
+ <fieldset><legend>Cor</legend><div class="wk c" id="cCol"></div></fieldset>
+ <p class="err" id="cErr" role="alert" hidden></p>
+ <div class="row"><button class="pri" type="submit">Salvar</button><button type="button" data-close>Cancelar</button><span style="flex:1"></span><button type="button" id="cDel" class="dng">Excluir</button></div>
+</form></dialog>
+<footer id="bar"><div class="wrap"><span id="st" role="status">Carregando…</span><button id="retry" hidden>Tentar de novo</button><span id="sb"></span></div></footer>
+<div id="toast" role="status" hidden><span></span><button hidden>Desfazer</button></div><div id="tip" hidden></div>
+
+</div>
+<script src="config.js"></script>
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="banco.js"></script>
+<script src="app.js"></script>
+<script src="login.js"></script>
+</body>
+</html>
