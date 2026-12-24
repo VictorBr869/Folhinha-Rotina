@@ -22,7 +22,7 @@
     invalid_credentials: 'E-mail ou senha incorretos.', email_not_confirmed: 'Confirme seu e-mail pelo link que você recebeu antes de entrar.',
     user_already_exists: 'Já existe uma conta com este e-mail.', weak_password: 'Senha fraca. Use mais caracteres, com letras e números.',
     signup_disabled: 'O cadastro está fechado neste site.', over_email_send_rate_limit: 'Muitos e-mails enviados. Espere cerca de uma hora.',
-    over_request_rate_limit: 'Muitas tentativas. Espere alguns minutos.', email_address_not_authorized: 'O Supabase não envia e-mail para este endereço. Veja "Login" no LEIA-ME.',
+    over_request_rate_limit: 'Muitas tentativas. Espere alguns minutos.', email_address_not_authorized: 'O Supabase não envia e-mail para este endereço. Veja "Login" no README.',
     same_password: 'A nova senha precisa ser diferente da atual.', email_address_invalid: 'E-mail inválido.'
   };
   const aqui = () => location.origin + location.pathname;
